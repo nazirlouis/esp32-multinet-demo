@@ -1,0 +1,4 @@
+dependencies:
+  espressif/esp-sr: "^2.1.4"
+  espressif/esp_lcd_gc9a01: "^1.2.0"
+  bienxanh1901/esp_lvgl_port: "^1.4.0"

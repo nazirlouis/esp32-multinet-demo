@@ -1,0 +1,81 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "ESP-IDF: Build",
+      "type": "shell",
+      "command": "${config:idf.pythonBinPath}",
+      "args": [
+        "${config:idf.espIdfPath}/tools/idf.py",
+        "build"
+      ],
+      "options": {
+        "env": {
+          "PYTHONIOENCODING": "utf-8"
+        },
+        "cwd": "${workspaceFolder}"
+      },
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared"
+      }
+    },
+    {
+      "label": "ESP-IDF: Flash",
+      "type": "shell",
+      "command": "${config:idf.pythonBinPath}",
+      "args": [
+        "${config:idf.espIdfPath}/tools/idf.py",
+        "-p",
+        "${config:idf.portWin}",
+        "flash"
+      ],
+      "options": {
+        "env": {
+          "PYTHONIOENCODING": "utf-8"
+        },
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared"
+      }
+    },
+    {
+      "label": "ESP-IDF: Monitor",
+      "type": "shell",
+      "command": "${config:idf.pythonBinPath}",
+      "args": [
+        "${config:idf.espIdfPath}/tools/idf.py",
+        "-p",
+        "${config:idf.portWin}",
+        "monitor"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated"
+      },
+      "isBackground": true
+    },
+    {
+      "label": "ESP-IDF: Build, Flash and Monitor",
+      "dependsOrder": "sequence",
+      "dependsOn": [
+        "ESP-IDF: Build",
+        "ESP-IDF: Flash",
+        "ESP-IDF: Monitor"
+      ],
+      "problemMatcher": []
+    }
+  ]
+}
